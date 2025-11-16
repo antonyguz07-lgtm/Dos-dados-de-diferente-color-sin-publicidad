@@ -86,9 +86,8 @@ export default {
           },
         },
         "roll": {
-          '0%': { transform: 'rotate(0deg) scale(1)' },
-          '50%': { transform: 'rotate(180deg) scale(1.2)' },
-          '100%': { transform: 'rotate(360deg) scale(1)' },
+          '0%': { transform: 'rotateX(0deg) rotateY(0deg)' },
+          '100%': { transform: 'rotateX(720deg) rotateY(1080deg)' },
         }
       },
       animation: {
