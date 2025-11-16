@@ -7,6 +7,70 @@ interface DieProps {
 }
 
 const Die = ({ value, color, isRolling }: DieProps) => {
+  const Dot = () => <div className="w-4 h-4 md:w-5 md:h-5 bg-white rounded-full" />;
+
+  const facePatterns: { [key: number]: React.ReactNode } = {
+    1: (
+      <div className="flex justify-center items-center w-full h-full">
+        <Dot />
+      </div>
+    ),
+    2: (
+      <div className="flex flex-col justify-between w-full h-full p-3 md:p-4">
+        <div className="flex justify-end"><Dot /></div>
+        <div className="flex justify-start"><Dot /></div>
+      </div>
+    ),
+    3: (
+      <div className="flex flex-col justify-between w-full h-full p-3 md:p-4">
+        <div className="flex justify-end"><Dot /></div>
+        <div className="flex justify-center"><Dot /></div>
+        <div className="flex justify-start"><Dot /></div>
+      </div>
+    ),
+    4: (
+      <div className="flex justify-between w-full h-full p-3 md:p-4">
+        <div className="flex flex-col justify-between">
+          <Dot />
+          <Dot />
+        </div>
+        <div className="flex flex-col justify-between">
+          <Dot />
+          <Dot />
+        </div>
+      </div>
+    ),
+    5: (
+      <div className="flex justify-between w-full h-full p-3 md:p-4">
+        <div className="flex flex-col justify-between">
+          <Dot />
+          <Dot />
+        </div>
+        <div className="flex flex-col justify-center">
+          <Dot />
+        </div>
+        <div className="flex flex-col justify-between">
+          <Dot />
+          <Dot />
+        </div>
+      </div>
+    ),
+    6: (
+      <div className="flex justify-between w-full h-full p-3 md:p-4">
+        <div className="flex flex-col justify-between">
+          <Dot />
+          <Dot />
+          <Dot />
+        </div>
+        <div className="flex flex-col justify-between">
+          <Dot />
+          <Dot />
+          <Dot />
+        </div>
+      </div>
+    ),
+  };
+
   return (
     <div
       className={cn(
@@ -15,9 +79,7 @@ const Die = ({ value, color, isRolling }: DieProps) => {
         isRolling && "animate-roll"
       )}
     >
-      <span className="text-5xl md:text-6xl font-bold text-white">
-        {value}
-      </span>
+      {facePatterns[value]}
     </div>
   );
 };
